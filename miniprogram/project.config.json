@@ -1,0 +1,16 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "qiuzhen-ai-toolbox",
+  "description": "求真AI百宝箱：免费开源平替雷达、科研DOE排表器、一人公司算账与碳排、九科口诀卡",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.3.5",
+  "condition": {}
+}

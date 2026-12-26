@@ -1,0 +1,149 @@
+.sec-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #162238;
+  margin-bottom: 12rpx;
+}
+.preset-row, .mode-row {
+  display: flex;
+  gap: 12rpx;
+}
+.preset-btn {
+  flex: 1;
+  text-align: center;
+  background: #F8FAFC;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 12rpx;
+  padding: 12rpx 8rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.mode-btn {
+  flex: 1;
+  text-align: center;
+  background: #F8FAFC;
+  border: 2rpx solid #E2E8F0;
+  border-radius: 12rpx;
+  padding: 14rpx 10rpx;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #475569;
+}
+.mode-btn.active {
+  background: #162238;
+  color: #FFFFFF;
+  border-color: #162238;
+}
+.factor-box {
+  background: #FAF8F5;
+  border: 2rpx solid #E5DFD5;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  margin-top: 14rpx;
+}
+.factor-label {
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #C84B28;
+}
+.f-name {
+  background: #FFFFFF;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 10rpx;
+  padding: 8rpx 14rpx;
+  font-size: 25rpx;
+  width: 72%;
+}
+.levels-row {
+  display: flex;
+  gap: 12rpx;
+}
+.lv-col {
+  flex: 1;
+}
+.lv-tip {
+  display: block;
+  font-size: 21rpx;
+  color: #64748B;
+  margin-bottom: 4rpx;
+}
+.lv-inp {
+  background: #FFFFFF;
+  border: 2rpx solid #CBD5E1;
+  border-radius: 10rpx;
+  padding: 8rpx 12rpx;
+  font-size: 26rpx;
+}
+.center-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.step-btn {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  background: #162238;
+  color: #FFFFFF;
+  border-radius: 10rpx;
+  font-weight: 800;
+}
+.step-val {
+  font-weight: 800;
+  min-width: 40rpx;
+  text-align: center;
+}
+.meta-note {
+  font-size: 24rpx;
+  color: #475569;
+  margin-bottom: 14rpx;
+}
+.table-scroll {
+  width: 100%;
+}
+.doe-table {
+  min-width: 100%;
+  border: 2rpx solid #E5DFD5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.tr {
+  display: flex;
+  border-bottom: 2rpx solid #F1EDE4;
+}
+.tr.th {
+  background: #F4EFE7;
+  font-weight: 800;
+}
+.td {
+  flex: 1;
+  min-width: 140rpx;
+  padding: 12rpx 10rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+.td.seq {
+  flex: 0 0 70rpx;
+  min-width: 70rpx;
+  font-weight: 800;
+  color: #162238;
+}
+.tip-box {
+  margin-top: 14rpx;
+  background: #FFFBEB;
+  border: 2rpx solid #FDE68A;
+  color: #78350F;
+  border-radius: 12rpx;
+  padding: 14rpx;
+  font-size: 23rpx;
+}
+.btn-row { display: flex; }
+.flex-1 { flex: 1; }

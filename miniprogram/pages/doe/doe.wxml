@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="hero-badge">Box-Behnken 响应面 & 全因子 2^k</view>
+    <view class="hero-title">先排好实验表，再进实验室</view>
+    <view class="hero-sub">支持 3 因素 Box-Behnken（12边中点 + 中心点）与 2~4 因素全因子设计，纯本机运算、1 秒导出 CSV。</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">1. 快速载入公开教学示例（也可自行修改）</view>
+    <view class="preset-row">
+      <view class="preset-btn" data-idx="0" bindtap="loadPreset">烘焙发酵</view>
+      <view class="preset-btn" data-idx="1" bindtap="loadPreset">催化反应</view>
+      <view class="preset-btn" data-idx="2" bindtap="loadPreset">超声萃取</view>
+    </view>
+
+    <view class="sec-title" style="margin-top: 20rpx;">2. 选择实验设计方案</view>
+    <view class="mode-row">
+      <view class="mode-btn {{mode === 'bbd' ? 'active' : ''}}" data-mode="bbd" bindtap="setMode">Box-Behnken (3因素)</view>
+      <view class="mode-btn {{mode === 'full' ? 'active' : ''}}" data-mode="full" bindtap="setMode">全因子 2^k</view>
+    </view>
+
+    <view wx:for="{{factors}}" wx:key="idx" wx:if="{{mode === 'full' || index < 3}}" class="factor-box">
+      <view class="row-between" style="margin-bottom: 8rpx;">
+        <text class="factor-label">因素 {{index + 1}}</text>
+        <input class="f-name" data-i="{{index}}" data-field="name" value="{{item.name}}" bindinput="onFactorInput" placeholder="因素名(单位)" />
+      </view>
+      <view class="levels-row">
+        <view class="lv-col">
+          <text class="lv-tip">低水平(-1)</text>
+          <input class="lv-inp" type="digit" data-i="{{index}}" data-field="lo" value="{{item.lo}}" bindinput="onFactorInput" />
+        </view>
+        <view class="lv-col" wx:if="{{mode === 'bbd'}}">
+          <text class="lv-tip">中水平(0)</text>
+          <input class="lv-inp" type="digit" data-i="{{index}}" data-field="mid" value="{{item.mid}}" bindinput="onFactorInput" />
+        </view>
+        <view class="lv-col">
+          <text class="lv-tip">高水平(+1)</text>
+          <input class="lv-inp" type="digit" data-i="{{index}}" data-field="hi" value="{{item.hi}}" bindinput="onFactorInput" />
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'bbd'}}" class="center-row">
+      <text>中心点重复组数（估纯误差）：</text>
+      <view class="stepper">
+        <view class="step-btn" bindtap="decCenter">-</view>
+        <text class="step-val">{{centerCount}}</text>
+        <view class="step-btn" bindtap="incCenter">+</view>
+      </view>
+    </view>
+
+    <view class="btn-accent" style="margin-top: 20rpx;" bindtap="generateDOE">1 秒生成随机化实验表</view>
+  </view>
+
+  <view wx:if="{{runs.length > 0}}" class="card">
+    <view class="row-between" style="margin-bottom: 10rpx;">
+      <view class="sec-title" style="margin: 0;">{{metaTitle}}</view>
+      <text class="tag-green">共 {{runs.length}} 组</text>
+    </view>
+    <view class="meta-note">{{metaNote}}</view>
+
+    <scroll-view scroll-x class="table-scroll">
+      <view class="doe-table">
+        <view class="tr th">
+          <view class="td seq">#</view>
+          <view wx:for="{{headers}}" wx:key="*this" class="td">{{item}}</view>
+        </view>
+        <view wx:for="{{runs}}" wx:key="seq" class="tr">
+          <view class="td seq">{{item.seq}}</view>
+          <view wx:for="{{item.vals}}" wx:for-item="v" wx:key="*this" class="td">{{v}}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="btn-row" style="margin-top: 18rpx;">
+      <view class="btn-primary flex-1" bindtap="copyCSV">一键复制 CSV 粘贴进 Excel</view>
+    </view>
+    <view class="tip-box">提示：随机化顺序可把批次与设备漂移转成随机误差；中心点用来判断模型是否失拟，建议保留 3 个以上。</view>
+  </view>
+</view>

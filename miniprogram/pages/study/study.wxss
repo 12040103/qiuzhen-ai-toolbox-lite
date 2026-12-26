@@ -1,0 +1,76 @@
+.container.eyecare {
+  background-color: #EFE9D8;
+  min-height: 100vh;
+}
+.eye-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+}
+.subj-scroll {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+.subj-row {
+  display: flex;
+  gap: 12rpx;
+}
+.subj-pill {
+  padding: 12rpx 28rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E5DFD5;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #475569;
+  flex-shrink: 0;
+}
+.subj-pill.active {
+  background: #C84B28;
+  color: #FFFFFF;
+  border-color: #C84B28;
+}
+.song-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #162238;
+  flex: 1;
+}
+.lyric-box {
+  background: #FAF8F5;
+  border: 2rpx solid #E5DFD5;
+  border-radius: 14rpx;
+  padding: 18rpx;
+}
+.lyric-line {
+  font-size: 27rpx;
+  color: #1E293B;
+  margin-bottom: 8rpx;
+}
+.sec-title {
+  font-size: 29rpx;
+  font-weight: 800;
+  color: #162238;
+  margin-bottom: 12rpx;
+}
+.cat-item {
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid #F1EDE4;
+}
+.cat-subj {
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #0F172A;
+}
+.cat-hl {
+  font-size: 24rpx;
+  color: #475569;
+  margin-top: 4rpx;
+}
+.srv-desc {
+  font-size: 25rpx;
+  color: #475569;
+  margin-bottom: 16rpx;
+}

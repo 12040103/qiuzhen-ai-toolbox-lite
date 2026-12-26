@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="hero-badge">先算账再出手 · 带官方依据的决策尺子</view>
+    <view class="hero-title">一人公司算账 × 碳排快速估算</view>
+    <view class="hero-sub">两个零门槛实用小工具：一个帮你算现金流能撑几个月，一个按国家官方公告因子算用电油耗碳排放。</view>
+  </view>
+
+  <view class="mode-row">
+    <view class="mode-btn {{tab === 'biz' ? 'active' : ''}}" data-tab="biz" bindtap="switchTab">💼 一人公司算账</view>
+    <view class="mode-btn {{tab === 'carbon' ? 'active' : ''}}" data-tab="carbon" bindtap="switchTab">🌱 车间碳排估算</view>
+  </view>
+
+  <!-- Mode A: Solo Business -->
+  <view wx:if="{{tab === 'biz'}}" class="card">
+    <view class="input-item">
+      <text class="lbl">手头可用现金（元）</text>
+      <input class="inp" type="digit" data-k="cash" value="{{biz.cash}}" bindinput="onBizInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">每月固定支出（房租/软件/人工等，元）</text>
+      <input class="inp" type="digit" data-k="cost" value="{{biz.cost}}" bindinput="onBizInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">当前每月真实回款（元）</text>
+      <input class="inp" type="digit" data-k="rev" value="{{biz.rev}}" bindinput="onBizInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">主力产品客单价（元/单）</text>
+      <input class="inp" type="digit" data-k="price" value="{{biz.price}}" bindinput="onBizInput" />
+    </view>
+
+    <view class="res-box {{bizRes.tone}}">
+      <view class="row-between">
+        <text class="res-title">体检结论：{{bizRes.lamp}}</text>
+        <text class="res-big">{{bizRes.runwayText}}</text>
+      </view>
+      <view class="res-line">• 每月净现金流：{{bizRes.netText}} 元</view>
+      <view class="res-line">• 盈亏平衡底线：每月至少卖出 {{bizRes.breakEvenOrders}} 单</view>
+      <view class="res-line">• 安全垫目标（支出占收入≤80%）：需月收 {{bizRes.safeRev}} 元（{{bizRes.safeOrders}} 单）</view>
+      <view class="res-advice">{{bizRes.advice}}</view>
+    </view>
+  </view>
+
+  <!-- Mode B: Carbon -->
+  <view wx:if="{{tab === 'carbon'}}" class="card">
+    <view class="input-item">
+      <text class="lbl">外购电力（kWh / 度）</text>
+      <input class="inp" type="digit" data-k="elec" value="{{carbon.elec}}" bindinput="onCarbonInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">天然气消耗（万 Nm³）</text>
+      <input class="inp" type="digit" data-k="gas" value="{{carbon.gas}}" bindinput="onCarbonInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">柴油消耗（吨）</text>
+      <input class="inp" type="digit" data-k="diesel" value="{{carbon.diesel}}" bindinput="onCarbonInput" />
+    </view>
+    <view class="input-item">
+      <text class="lbl">汽油消耗（吨）</text>
+      <input class="inp" type="digit" data-k="petrol" value="{{carbon.petrol}}" bindinput="onCarbonInput" />
+    </view>
+
+    <view class="res-box ok">
+      <view class="row-between">
+        <text class="res-title">总排放量（Scope 1 + 2）</text>
+        <text class="res-big">{{carbonRes.total}} tCO₂</text>
+      </view>
+      <view class="res-line">• 直接燃料排放（Scope 1）：{{carbonRes.s1}} tCO₂</view>
+      <view class="res-line">• 外购电力排放（Scope 2）：{{carbonRes.s2}} tCO₂</view>
+      <view class="res-line">• 数据出处：电力因子 0.5306 kgCO₂/kWh（生态环境部公告2025年第47号）；燃料因子（发改办气候〔2015〕1722号）。</view>
+    </view>
+    <view class="btn-primary" style="margin-top: 16rpx;" bindtap="copyCarbon">复制带官方出处的碳排简报</view>
+  </view>
+</view>

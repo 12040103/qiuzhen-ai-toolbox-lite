@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="hero-badge">免费可商用协议实核 · 零会员订阅平替</view>
+    <view class="hero-title">找免费工具，别再花冤枉钱</view>
+    <view class="hero-sub">精选 {{totalCount}} 个 MIT / Apache-2.0 / BSD 高星开源神器，点一下复制装机口令发给你的 AI 就能用。</view>
+  </view>
+
+  <view class="search-box">
+    <input class="search-input" placeholder="搜场景或工具：如 PDF、OCR、PPT、语音、Excel..." value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    <view wx:if="{{keyword}}" class="clear-btn" bindtap="clearSearch">清空</view>
+  </view>
+
+  <scroll-view scroll-x class="cat-scroll" enable-flex>
+    <view class="cat-row">
+      <view wx:for="{{categories}}" wx:key="*this" class="cat-pill {{activeCat === item ? 'active' : ''}}" data-cat="{{item}}" bindtap="onSelectCat">
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="result-meta">当前匹配 {{filtered.length}} 个免费可商用项目（全部纯本地查表 · 0 联网费）</view>
+
+  <view wx:for="{{filtered}}" wx:key="id" class="card">
+    <view class="row-between" style="margin-bottom: 10rpx;">
+      <view class="tool-name">{{item.name}}</view>
+      <view class="fav-btn {{favMap[item.id] ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleFav">
+        {{favMap[item.id] ? '★ 已收藏' : '☆ 收藏'}}
+      </view>
+    </view>
+    <view class="badges-row">
+      <text class="tag-green">{{item.license}} · 免费可商用</text>
+      <text class="tag-blue">{{item.cat}}</text>
+      <text class="tag-orange">★ {{item.starsText}}</text>
+    </view>
+    <view class="tool-desc">{{item.summary}}</view>
+    <view class="btn-row">
+      <view class="btn-accent flex-1" data-text="{{item.prompt}}" bindtap="copyText">复制 AI 装机口令</view>
+      <view class="btn-outline" data-text="{{item.url}}" bindtap="copyText">复制 GitHub 地址</view>
+    </view>
+  </view>
+
+  <view wx:if="{{filtered.length === 0}}" class="empty-box">
+    没有找到对应工具，试试搜「PDF」「语音」「Excel」或切换回「全部」。
+  </view>
+
+  <view class="footer-tip">
+    <button open-type="contact" class="btn-primary" style="margin-bottom: 14rpx;">联系微信客服 · 领 5,616 项完整开源清单</button>
+    <button open-type="share" class="btn-outline">转发给同事 / 同学一起省钱</button>
+  </view>
+</view>

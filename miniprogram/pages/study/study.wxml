@@ -1,0 +1,48 @@
+<view class="container {{eyeCare ? 'eyecare' : ''}}">
+  <view class="hero-card">
+    <view class="row-between">
+      <view class="hero-badge">中学九大学科 · 零重复记忆口诀</view>
+      <view class="eye-btn" bindtap="toggleEye">{{eyeCare ? '☀️ 日间模式' : '🌿 护眼暖光'}}</view>
+    </view>
+    <view class="hero-title">家长孩子一起用 · 考点口诀卡</view>
+    <view class="hero-sub">覆盖语数英物化生史地政 9 科 100 首考点歌单，当前开放首批 5 大主科完整背诵口诀。</view>
+  </view>
+
+  <scroll-view scroll-x class="subj-scroll" enable-flex>
+    <view class="subj-row">
+      <view wx:for="{{songs}}" wx:key="id" class="subj-pill {{activeIdx === index ? 'active' : ''}}" data-idx="{{index}}" bindtap="selectSong">
+        {{item.subject}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="card">
+    <view class="row-between" style="margin-bottom: 10rpx;">
+      <view class="song-title">{{currentSong.subject}} · {{currentSong.title}}</view>
+      <text class="tag-green">{{currentSong.duration}}</text>
+    </view>
+    <view class="lyric-box">
+      <view wx:for="{{currentSong.lines}}" wx:key="*this" class="lyric-line">{{item}}</view>
+    </view>
+    <view class="btn-accent" style="margin-top: 16rpx;" bindtap="copyLyrics">一键复制整首考点口诀</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">九大学科 100 首全科歌单地图</view>
+    <view wx:for="{{catalog}}" wx:key="subject" class="cat-item">
+      <view class="row-between">
+        <text class="cat-subj">{{item.subject}}</text>
+        <text class="tag-blue">{{item.count}} 首规划</text>
+      </view>
+      <view class="cat-hl">{{item.highlights}}</view>
+    </view>
+  </view>
+
+  <!-- 合规服务与商业化承接区：完全遵循微信个人主体审核规范 -->
+  <view class="card">
+    <view class="sec-title">需要完整资料或定制服务？</view>
+    <view class="srv-desc">点击下方微信原生客服按钮，可直接对接人工顾问，获取 5,616 项开源工具全表或企业/学校工具定制方案。</view>
+    <button open-type="contact" class="btn-primary" style="margin-bottom: 12rpx;">联系微信官方客服</button>
+    <button open-type="share" class="btn-outline">转发给身边家长和老师</button>
+  </view>
+</view>
